@@ -1,0 +1,35 @@
+# 로컬 개발용이다. 운영 서버의 canonical Compose는 별도로 stacks/ 아래에 두며 이 파일을 직접 적용하지 않는다.
+services:
+  tele-bot:
+    build:
+      context: .
+      target: runtime
+    image: tele-bot:dev
+    container_name: tele-bot
+    restart: unless-stopped
+    # PID 1에서 SIGTERM을 받아 polling을 정상 종료하고 좀비 프로세스를 거둔다.
+    init: true
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Seoul
+      HEARTBEAT_FILE: /tmp/tele-bot.heartbeat
+    # 봇은 api.telegram.org로 나가는 연결만 쓴다. 호스트 포트와 proxy 네트워크가 필요 없다.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-m", "tele_bot.health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

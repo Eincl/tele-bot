@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test, coverage, and tool caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+.Python
+.venv/
+venv/
+env/
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.log.*
+.DS_Store
+
+# Local editor settings
+.idea/
+.vscode/
+logs/
+*.pem
+*.key
